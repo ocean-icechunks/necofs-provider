@@ -1,6 +1,6 @@
 # NECOFS wave forecast — NetCDF and Icechunk
 
-**[💻 Data access (code)](#how-to-open-it)** · **[📁 NetCDF files](#netcdf-files)** · **[🌊 NECOFS](http://fvcom.smast.umassd.edu/necofs/)**
+**[🌐 View data in browser](#view-it-in-a-browser)** · **[💻 Data access (code)](#how-to-open-it)** · **[📁 NetCDF files](#netcdf-files)** · **[🌊 NECOFS](http://fvcom.smast.umassd.edu/necofs/)**
 
 Daily [NECOFS](http://fvcom.smast.umassd.edu/necofs/) (Northeast Coastal Ocean Forecast System)
 wave forecast for the Gulf of Maine region, produced by the University of Massachusetts
@@ -50,6 +50,15 @@ Both formats use chunks of 24 time steps × 34,514 nodes (or elements), deflate 
 Wave and wind fields are **bit-rounded** to 12 significant mantissa bits (about 3 decimal
 digits) before compression, which cuts a forecast from ~870 MB to ~310 MB. This is lossy; if
 you need the provider's full-precision values, contact them.
+
+## View it in a browser
+
+| Dataset | Viewer |
+|---|---|
+| Significant wave height (`hs`), latest forecast, first hour | [Open it in the viewer](https://eeholmes.github.io/gridlook/#icechunk+https://data.source.coop/ocean-icechunks/necofs-waves/icechunk/necofs_wave_forecast::varname=hs::dimIndices_time=0::dimIndices_step=0) |
+
+The link uses a [gridlook](https://github.com/eeholmes/gridlook) build that reads any store named in the URL.
+Use the sliders to change the forecast (`time`) and the lead hour (`step`).
 
 ## How to open it
 
@@ -108,13 +117,13 @@ ds = xr.open_dataset(
 
 ## How this was built
 
-A daily cron job ([`process_wave_source_coop.sh`](https://github.com/OpenScienceComputing/necofs-provider/blob/main/process_wave_source_coop.sh))
+A daily cron job ([`process_wave_forecast.sh`](https://github.com/ocean-icechunks/necofs-provider/blob/main/process_wave_forecast.sh))
 polls the provider's file; for each new forecast it (1) clips to 120 steps, bit-rounds and
 rechunks with [NCO](https://nco.sourceforge.net) `ncks`, (2) uploads the NetCDF to `netcdf/`,
 and (3) appends a virtual dataset to the Icechunk repository with
 [VirtualiZarr](https://virtualizarr.readthedocs.io)
-([`process_wave_source_coop_icechunk.py`](https://github.com/OpenScienceComputing/necofs-provider/blob/main/process_wave_source_coop_icechunk.py)).
-Code and notes: <https://github.com/OpenScienceComputing/necofs-provider>.
+([`process_wave_icechunk.py`](https://github.com/ocean-icechunks/necofs-provider/blob/main/process_wave_icechunk.py)).
+Code and notes: <https://github.com/ocean-icechunks/necofs-provider>.
 
 ## Credits
 

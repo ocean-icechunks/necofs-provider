@@ -1,11 +1,11 @@
 name: Publish README to Source Cooperative
 
 # Keeps ocean-icechunks/necofs-waves/README.md (shown on the repository's Source Cooperative page, beside
-# the Icechunk stores) in step with source-coop/README.md in this repository.
+# the Icechunk stores) in step with source_coop/necofs-waves/README.md in this repository.
 on:
   push:
     branches: [main]
-    paths: [source-coop/README.md]
+    paths: [source_coop/necofs-waves/README.md]
   workflow_dispatch:
 
 concurrency:
@@ -30,6 +30,6 @@ jobs:
           aws-region: us-west-2
       - name: Upload README.md
         run: |
-          aws s3 cp source-coop/README.md s3://ocean-icechunks/necofs-waves/README.md \
+          aws s3 cp source_coop/necofs-waves/README.md s3://ocean-icechunks/necofs-waves/README.md \
             --endpoint-url https://data.source.coop --content-type "text/markdown; charset=utf-8"
           aws s3 ls s3://ocean-icechunks/necofs-waves/README.md --endpoint-url https://data.source.coop
