@@ -107,11 +107,11 @@ def add_ugrid_metadata(ds):
     for var in ds.data_vars:
         dims = ds[var].dims
         if 'nele' in dims:
-            ds[var].attrs.setdefault('mesh', 'mesh_topology')
+            ds[var].attrs['mesh'] = 'mesh_topology'  # override provider's dangling 'fvcom_mesh'
             ds[var].attrs.setdefault('location', 'face')
             ds[var].attrs.setdefault('coordinates', 'latc lonc')
         elif 'node' in dims:
-            ds[var].attrs.setdefault('mesh', 'mesh_topology')
+            ds[var].attrs['mesh'] = 'mesh_topology'  # override provider's dangling 'fvcom_mesh'
             ds[var].attrs.setdefault('location', 'node')
             ds[var].attrs.setdefault('coordinates', 'lat lon')
     return ds
