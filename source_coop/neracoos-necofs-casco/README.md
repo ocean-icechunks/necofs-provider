@@ -1,6 +1,6 @@
 # NECOFS Casco Bay ocean forecast — NetCDF and Icechunk
 
-**[💻 Data access (code)](#how-to-open-it)** · **[📁 NetCDF files](#netcdf-files)** · **[🌊 NECOFS](http://fvcom.smast.umassd.edu/necofs/)**
+**[🌐 View data in browser](#view-it-in-a-browser)** · **[💻 Data access (code)](#how-to-open-it)** · **[📁 NetCDF files](#netcdf-files)** · **[🌊 NECOFS](http://fvcom.smast.umassd.edu/necofs/)**
 
 Daily [NECOFS](http://fvcom.smast.umassd.edu/necofs/) (Northeast Coastal Ocean Forecast
 System) Casco Bay ocean forecast, produced by the University of Massachusetts Dartmouth
@@ -55,6 +55,16 @@ Both formats use chunks of 12 time steps × 19,107 nodes (or 38,072 elements) ×
 deflate level 4. Fields are **bit-rounded** before compression: 16 mantissa bits for `u`/`v`
 and 12 for `zeta`, `temp`, `salinity`, winds and waves (12 bits is about 3 decimal digits).
 This is lossy; if you need the provider's full-precision values, contact them.
+
+## View it in a browser
+
+| Dataset | Viewer |
+|---|---|
+| Surface water temperature (`temp`), latest forecast, first hour | [Open it in the viewer](https://eeholmes.github.io/gridlook/#icechunk+https://data.source.coop/ocean-icechunks/neracoos-necofs-casco/icechunk/casco_ocean_forecast::varname=temp::dimIndices_time=0::dimIndices_step=0::dimIndices_siglay=0) |
+| Significant wave height (`hs`), latest forecast, first hour | [Open it in the viewer](https://eeholmes.github.io/gridlook/#icechunk+https://data.source.coop/ocean-icechunks/neracoos-necofs-casco/icechunk/casco_ocean_forecast::varname=hs::dimIndices_time=0::dimIndices_step=0) |
+
+The links use a [gridlook](https://github.com/eeholmes/gridlook) build that reads any store named in the URL.
+Use the sliders to change the forecast (`time`), the lead hour (`step`) and the sigma layer (`siglay`).
 
 ## How to open it
 
@@ -115,13 +125,13 @@ ds = xr.open_dataset(
 
 ## How this was built
 
-A daily cron job ([`process_casco_source_coop.sh`](https://github.com/OpenScienceComputing/necofs-provider/blob/main/process_casco_source_coop.sh))
+A daily cron job ([`process_casco_source_coop.sh`](https://github.com/ocean-icechunks/necofs-provider/blob/main/process_casco_source_coop.sh))
 polls the provider's file; for each new forecast it (1) clips to 144 steps, bit-rounds and
 rechunks with [NCO](https://nco.sourceforge.net) `ncks`, (2) uploads the NetCDF to `netcdf/`,
 and (3) appends a virtual dataset to the Icechunk repository with
 [VirtualiZarr](https://virtualizarr.readthedocs.io)
-([`process_casco_source_coop_icechunk.py`](https://github.com/OpenScienceComputing/necofs-provider/blob/main/process_casco_source_coop_icechunk.py)).
-Code and notes: <https://github.com/OpenScienceComputing/necofs-provider>.
+([`process_casco_source_coop_icechunk.py`](https://github.com/ocean-icechunks/necofs-provider/blob/main/process_casco_source_coop_icechunk.py)).
+Code and notes: <https://github.com/ocean-icechunks/necofs-provider>.
 
 ## Credits
 
