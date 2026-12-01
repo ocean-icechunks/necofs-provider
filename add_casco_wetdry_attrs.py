@@ -51,7 +51,7 @@ for flag, loc in FLAGS.items():
     changes.append((flag, {"flag_values": [0, 1], "flag_meanings": "dry wet"}))
     for name, arr in arrays.items():
         dims = arr.metadata.dimension_names or ()
-        if name != flag and "time" in dims and loc in dims:
+        if name not in (flag, "inundation_cells") and "time" in dims and loc in dims:
             changes.append((name, {"ancillary_variables": flag}))
 
 for name, attrs in changes:

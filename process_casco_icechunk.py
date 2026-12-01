@@ -82,7 +82,7 @@ def add_ugrid_metadata(ds):
             continue
         ds[flag].attrs.update({'flag_values': [0, 1], 'flag_meanings': 'dry wet'})
         for var in ds.data_vars:
-            if var != flag and 'time' in ds[var].dims and loc in ds[var].dims:
+            if var not in (flag, 'inundation_cells') and 'time' in ds[var].dims and loc in ds[var].dims:
                 ds[var].attrs['ancillary_variables'] = flag
     return ds
 
