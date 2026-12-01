@@ -114,6 +114,15 @@ def add_ugrid_metadata(ds):
             ds[var].attrs['mesh'] = 'mesh_topology'  # override provider's dangling 'fvcom_mesh'
             ds[var].attrs.setdefault('location', 'node')
             ds[var].attrs.setdefault('coordinates', 'lat lon')
+    # CF status flags: tell clients where the wetting/drying flags mask a variable's values
+    # (dry and land nodes carry meaningless numbers).
+    for flag, loc in (('wet_nodes', 'node'), ('wet_cells', 'nele')):
+        if flag not in ds:
+            continue
+        ds[flag].attrs.update({'flag_values': [0, 1], 'flag_meanings': 'dry wet'})
+        for var in ds.data_vars:
+            if var != flag and 'time' in ds[var].dims and loc in ds[var].dims:
+                ds[var].attrs['ancillary_variables'] = flag
     return ds
 
 
