@@ -60,10 +60,10 @@ This is lossy; if you need the provider's full-precision values, contact them.
 
 | Dataset | Viewer |
 |---|---|
-| Surface water temperature (`temp`), latest forecast, first hour | [Open it in the viewer](https://eeholmes.github.io/gridlook/#icechunk+https://data.source.coop/ocean-icechunks/neracoos-necofs-casco/icechunk/casco_ocean_forecast::varname=temp::dimIndices_time=0::dimIndices_step=0::dimIndices_siglay=0) |
-| Significant wave height (`hs`), latest forecast, first hour | [Open it in the viewer](https://eeholmes.github.io/gridlook/#icechunk+https://data.source.coop/ocean-icechunks/neracoos-necofs-casco/icechunk/casco_ocean_forecast::varname=hs::dimIndices_time=0::dimIndices_step=0) |
+| Surface water temperature (`temp`), latest forecast, first hour | [Open it in the viewer](https://rsignell.github.io/gridlook/#icechunk+https://data.source.coop/ocean-icechunks/neracoos-necofs-casco/icechunk/casco_ocean_forecast::varname=temp::dimIndices_time=0::dimIndices_step=0::dimIndices_siglay=0) |
+| Significant wave height (`hs`), latest forecast, first hour | [Open it in the viewer](https://rsignell.github.io/gridlook/#icechunk+https://data.source.coop/ocean-icechunks/neracoos-necofs-casco/icechunk/casco_ocean_forecast::varname=hs::dimIndices_time=0::dimIndices_step=0) |
 
-The links use a [gridlook](https://github.com/eeholmes/gridlook) build that reads any store named in the URL.
+The links use a [gridlook](https://github.com/rsignell/gridlook) build (with [dry/land masking](https://github.com/eeholmes/gridlook/pull/47), pending upstream) that reads any store named in the URL.
 Use the sliders to change the forecast (`time`), the lead hour (`step`) and the sigma layer (`siglay`).
 
 ## How to open it
